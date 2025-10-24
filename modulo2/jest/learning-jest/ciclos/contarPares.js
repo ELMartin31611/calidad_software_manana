@@ -1,5 +1,5 @@
 function contarPares(arreglo){
-    if(Array.isArray(arreglo)
+    if(!Array.isArray(arreglo)
         ){
             throw new TypeError("array inválida");
         }
