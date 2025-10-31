@@ -1,15 +1,14 @@
-const {crearEstudiante} = require('./crearEstudiante');
-
+const crearEstudiante = require('./crearEstudiante'); 
 describe('crearEstudiante', () => { 
-    test ('Happy path:', () => {
-        expect(crearEstudiante(Maria, 17)).toBe({
-            nombre: 'Maria', 
+    test('Happy path:', () => {
+        expect(crearEstudiante('maria', 17)).toEqual({
+            nombre: 'maria', 
             edad: 17
         });
     });
+
     test('Sad path: nombre/ edad invalidos', () => {
-        expect(() => crearEstudiante('ANA', 20)).toThrow('nombre invalido');
-        expect(() => crearEstudiante('', -1)).toThrow('edad invalido');
-        
+        expect(() => crearEstudiante('', 20)).toThrow('nombre invalido');
+        expect(() => crearEstudiante('ANA', -1)).toThrow('edad invalida');
     });
 });
