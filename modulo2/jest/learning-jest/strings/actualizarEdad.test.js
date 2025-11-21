@@ -1,4 +1,4 @@
-const{actualizarEdad} = require('./actualizarEdad');
+const{actualizarEdad} = require('../objetos/actualizarEdad');
 
 describe('actualizar Edad', () => {
     test('Happy path: 30->30', () => {
