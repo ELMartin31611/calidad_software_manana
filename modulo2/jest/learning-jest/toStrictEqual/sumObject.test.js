@@ -1,4 +1,4 @@
-const { sumObjects } = require('./sumObjects');
+const { sumObjects } = require('./sumObject');
 
 describe('Suma de Objetos', () => {
     test('Happy path: Suma de Objetos Correctamente', () => {

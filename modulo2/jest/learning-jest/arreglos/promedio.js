@@ -10,4 +10,4 @@ function promedio (arreglos) {
     return suma/arreglos.length;
 
 }
-module.exports = { ejercicios};
+module.exports = { promedio };

@@ -1,4 +1,4 @@
-s
+
 const { buscarAlumno, leerProp } = require('./buscarAlumno');
 
 describe('Null / Undefined / Defined', () => {

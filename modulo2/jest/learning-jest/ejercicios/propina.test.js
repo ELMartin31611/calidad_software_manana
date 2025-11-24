@@ -1,50 +1,14 @@
-const { calcularTotalCafeteria } = require('./consumo');
+const { calcularPropina } = require('./propina');
 
-describe('Calcular Total Cafeteria', () => {
+describe('Calcular Propina', () => {
     test('Happy path: calcular total correctamente', () => {
-        const items =
-            [
-                {
-                    nombre: "Laptop",
-                    precioUnitario: 500,
-                    cantidad: 3
-
-                },
-
-                {
-                    nombre: "monitor",
-                    precioUnitario: 300,
-                    cantidad: 2
-
-                },
-            ]
-
-        const response = calcularTotalCafeteria(items, 15);
-        expect(response).toBe(2415);
+        const valorEsperado = { cuenta: 10, propina: 1.5, totalPagar: 11.5 };
+        const resultado = calcularPropina(10, 15);
+        expect(resultado).toEqual(valorEsperado);
     });
 
-    test('SAD path: Valores de ingreso errados', () => {
-        const items =
-            [
-                {
-                    nombre: "Laptop",
-                    precioUnitario: 500,
-                    cantidad: 3
-
-                },
-
-                {
-                    nombre: "monitor",
-                    precioUnitario: 300,
-                    cantidad: 2
-
-                },
-            ]
-
-        expect(() => calcularTotalCafeteria(0, 12))
-            .toThrow('array invalida');
-        expect(() => calcularTotalCafeteria(items, "12"))
-            .toThrow("ivaPorcentaje invalido");
+    test('Sad path : valores de ingreso invalidos', () => {
+        expect(() => calcularPropina(0, 12)).toThrow('cuenta invalida');
+        expect(() => calcularPropina(133, -2)).toThrow('porcentajePropina invalida');
     });
-
 });

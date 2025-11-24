@@ -1,4 +1,4 @@
-const {contarPalabras} = require('../objetos/contarPalabras');
+const {contarPalabras} = require('./contarPalabras');
 
 describe('contar Palabras', () => {
     test ('Happy Path: Hola mundo jest ->3', () => {
